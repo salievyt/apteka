@@ -1,6 +1,7 @@
 import 'package:apteka/src/core/router/app_router.gr.dart';
-import 'package:auto_route/auto_route.dart';
+import 'package:apteka/src/feature/widgets/login_inputs.dart';
 import 'package:flutter/material.dart';
+import 'package:auto_route/auto_route.dart';
 
 @RoutePage()
 class RegisterPage extends StatefulWidget {
@@ -20,10 +21,9 @@ class _RegisterPageState extends State<RegisterPage> {
           child: Center(
             child: Column(
               children: [
-                Spacer(flex: 1),
                 header(),
                 SizedBox(height: 32),
-                body(context),
+                LoginInputs(isLogin: false),
                 Spacer(flex: 16),
                 footer(),
                 Spacer(flex: 10),
@@ -70,55 +70,6 @@ Widget header() {
   );
 }
 
-Widget body(BuildContext context) {
-  return Column(
-    children: [
-      TextField(
-        decoration: InputDecoration(
-          labelText: "Электронная почта",
-          hintText: "Введите свою электронную почту",
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-        ),
-      ),
-      SizedBox(height: 20),
-      TextField(
-        decoration: InputDecoration(
-          labelText: "Пароль",
-          hintText: "Введите пароль",
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-        ),
-      ),
-      SizedBox(height: 10),
-      accept(),
-      SizedBox(height: 26),
-      SizedBox(
-        width: double.infinity,
-        height: 50,
-        child: ElevatedButton(
-          onPressed: () {
-            context.pushRoute(LoginRoute());
-          },
-          style: ButtonStyle(
-            elevation: WidgetStatePropertyAll(0.0),
-            backgroundColor: WidgetStatePropertyAll(Color(0xFF242424)),
-            foregroundColor: WidgetStatePropertyAll(Color(0xFFFFFFFF)),
-          ),
-          child: Text("Зарегистрироваться", style: TextStyle(fontSize: 18)),
-        ),
-      ),
-    ],
-  );
-}
-
-Widget accept() {
-  return Row(
-    children: [
-      Checkbox(value: false, onChanged: (ValueKey) {}),
-      const Text("Соглашаюсь с условиями использования"),
-    ],
-  );
-}
-
 Widget footer() {
   return Column(
     children: [
@@ -130,26 +81,52 @@ Widget footer() {
       Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          ElevatedButton(
-            onPressed: () {}, 
-            style: ButtonStyle(
-                elevation: WidgetStatePropertyAll(0.0),
-                backgroundColor: WidgetStatePropertyAll(Color(0xFF242424)),
-                foregroundColor: WidgetStatePropertyAll(Color(0xFFFFFFFF)),
+          OutlinedButton.icon(
+            onPressed: () {
+              // Ваша логика при нажатии
+            },
+            // Иконка (можно использовать Image.network или Image.asset)
+            icon: Image.asset('assets/images/google.png', height: 24),
+            label: Text(
+              'Google',
+              style: TextStyle(
+                color: Colors.black,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-            
-            child: Text("Google"),
+            style: OutlinedButton.styleFrom(
+              side: BorderSide(
+                color: Colors.black,
+                width: 1,
+              ), // Цвет и толщина рамки
+              shape: StadiumBorder(), // Закругленные края (форма стадиона)
+              padding: EdgeInsets.symmetric(horizontal: 30, vertical: 12),
+            ),
           ),
           SizedBox(width: 30),
-          ElevatedButton(
-            onPressed: () {}, 
-            style: ButtonStyle(
-                elevation: WidgetStatePropertyAll(0.0),
-                backgroundColor: WidgetStatePropertyAll(Color(0xFF242424)),
-                foregroundColor: WidgetStatePropertyAll(Color(0xFFFFFFFF)),
+          OutlinedButton.icon(
+            onPressed: () {
+              // Ваша логика при нажатии
+            },
+            // Иконка (можно использовать Image.network или Image.asset)
+            icon: Image.asset('assets/images/facebook.png', height: 24),
+            label: Text(
+              'Facebook',
+              style: TextStyle(
+                color: Colors.black,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-            child: Text("FaceBook"),
-            
+            style: OutlinedButton.styleFrom(
+              side: BorderSide(
+                color: Colors.black,
+                width: 1,
+              ), // Цвет и толщина рамки
+              shape: StadiumBorder(), // Закругленные края (форма стадиона)
+              padding: EdgeInsets.symmetric(horizontal: 30, vertical: 12),
+            ),
           ),
         ],
       ),
